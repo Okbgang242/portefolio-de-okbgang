@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compétences de Christopher Mavoungou - Étudiant en Informatique">
+  <title>Christopher Mavoungou | Compétences</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========== ÉCRAN ANIMÉ STABLE (PURE CSS) ========== */
+    .demo-screen-section {
+      margin: 3.5rem 0 4rem;
+    }
+
+    .demo-wrapper {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* ----- Personnage : Garçon africain ----- */
+    .character {
+      width: 130px;
+      height: 200px;
+      position: relative;
+      animation: float 3.2s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .character-hair {
+      width: 68px;
+      height: 28px;
+      background: #1c1917;
+      border-radius: 40px 40px 10px 10px;
+      margin: 0 auto -8px;
+      border: 2px solid #0c0a09;
+    }
+
+    .character-head {
+      width: 64px;
+      height: 64px;
+      background: #a16207;
+      border-radius: 50%;
+      margin: 0 auto;
+      position: relative;
+      border: 3px solid #1e293b;
+    }
+
+    .character-head::before,
+    .character-head::after {
+      content: '';
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      background: #1e293b;
+      border-radius: 50%;
+      top: 24px;
+    }
+    .character-head::before { left: 15px; }
+    .character-head::after { right: 15px; }
+
+    .character-smile {
+      position: absolute;
+      width: 18px;
+      height: 9px;
+      border-bottom: 2.5px solid #1e293b;
+      border-radius: 0 0 12px 12px;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .character-body {
+      width: 74px;
+      height: 72px;
+      background: #15803d;
+      margin: -6px auto 0;
+      border-radius: 18px 18px 12px 12px;
+      border: 3px solid #1e293b;
+      position: relative;
+    }
+
+    .character-body::before {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 14px;
+      background: repeating-linear-gradient(90deg, #fbbf24 0 4px, #15803d 4px 8px);
+      border-radius: 3px;
+    }
+
+    .character-arm {
+      position: absolute;
+      width: 15px;
+      height: 48px;
+      background: #a16207;
+      border: 2.5px solid #1e293b;
+      border-radius: 10px;
+      top: 8px;
+    }
+    .character-arm.left {
+      left: -20px;
+      transform: rotate(28deg);
+      animation: wave 2.2s ease-in-out infinite;
+      transform-origin: top center;
+    }
+    .character-arm.right {
+      right: -20px;
+      transform: rotate(-18deg);
+    }
+
+    .character-legs {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: -4px;
+    }
+    .character-leg {
+      width: 18px;
+      height: 42px;
+      background: #1e3a8a;
+      border: 2.5px solid #1e293b;
+      border-radius: 0 0 8px 8px;
+    }
+
+    .character-speech {
+      position: absolute;
+      top: -42px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #3b82f6;
+      color: white;
+      padding: 7px 14px;
+      border-radius: 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+    .character-speech::after {
+      content: '';
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 7px solid transparent;
+      border-top-color: #3b82f6;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+    @keyframes wave {
+      0%, 100% { transform: rotate(28deg); }
+      50% { transform: rotate(48deg); }
+    }
+
+    /* ----- Écran ----- */
+    .screen-frame {
+      background: #0f172a;
+      border-radius: 12px 12px 4px 4px;
+      padding: 12px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+      border: 3px solid #334155;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .screen-top {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .screen-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .screen-dot.red { background: #ef4444; }
+    .screen-dot.yellow { background: #eab308; }
+    .screen-dot.green { background: #22c55e; }
+
+    .screen-content {
+      background: #1e293b;
+      border-radius: 6px;
+      padding: 1.2rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+      min-height: 260px;
+    }
+
+    .step-title {
+      color: #22d3ee;
+      font-weight: 600;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    /* Lignes qui apparaissent de haut en bas */
+    .line {
+      opacity: 0;
+      transform: translateY(16px);
+      margin-bottom: 9px;
+      animation: appearLine 0.6s ease forwards;
+    }
+
+    .line-1 { animation-delay: 0.4s; }
+    .line-2 { animation-delay: 1.0s; }
+    .line-3 { animation-delay: 1.6s; }
+    .line-4 { animation-delay: 2.2s; }
+    .line-5 { animation-delay: 2.8s; }
+
+    @keyframes appearLine {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tag {
+      color: #f472b6;
+      font-weight: 500;
+    }
+
+    @media (max-width: 700px) {
+      .demo-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.8rem;
+      }
+      .character {
+        order: -1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo">CM<span>.</span></a>
+      
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+      
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Accueil</a></li>
+          <li><a href="competences.html" class="nav-link active">Compétences</a></li>
+          <li><a href="projets.html" class="nav-link">Projets</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="apropos.html" class="nav-link">À propos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="competences" class="skills section page-section">
+      <div class="container">
+        <h2 class="section-title">Compétences</h2>
+        <p class="section-subtitle">Techniques & Soft Skills</p>
+
+        <!-- Écran animé stable -->
+        <div class="demo-screen-section">
+          <div class="demo-wrapper">
+
+            <!-- Personnage -->
+            <div class="character">
+              <div class="character-speech">Voici la structure HTML !</div>
+              <div class="character-hair"></div>
+              <div class="character-head">
+                <div class="character-smile"></div>
+              </div>
+              <div class="character-body">
+                <div class="character-arm left"></div>
+                <div class="character-arm right"></div>
+              </div>
+              <div class="character-legs">
+                <div class="character-leg"></div>
+                <div class="character-leg"></div>
+              </div>
+            </div>
+
+            <!-- Écran -->
+            <div class="screen-frame">
+              <div class="screen-top">
+                <div class="screen-dot red"></div>
+                <div class="screen-dot yellow"></div>
+                <div class="screen-dot green"></div>
+              </div>
+
+              <div class="screen-content">
+                <div class="step-title">Structure HTML de base</div>
+
+                <div class="line line-1">
+                  <span class="tag">&lt;header&gt;</span> → En-tête du site
+                </div>
+                <div class="line line-2">
+                  <span class="tag">&lt;nav&gt;</span> → Navigation
+                </div>
+                <div class="line line-3">
+                  <span class="tag">&lt;main&gt;</span> → Contenu principal
+                </div>
+                <div class="line line-4">
+                  <span class="tag">&lt;section&gt;</span> → Sections
+                </div>
+                <div class="line line-5">
+                  <span class="tag">&lt;footer&gt;</span> → Pied de page
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compétences classiques -->
+        <div class="skills-grid">
+          <div class="skills-group">
+            <h3 class="skills-group-title">Techniques</h3>
+            <div class="skill-item">
+              <div class="skill-header">
+                <span>HTML5</span>
+                <span class="skill-percent">50%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" style="--progress: 50%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header">
+                <span>CSS3 / Responsive</span>
+                <span class="skill-percent">40%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" style="--progress: 40%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header">
+                <span>JavaScript (bases)</span>
+                <span class="skill-percent">30%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" style="--progress: 30%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header">
+                <span>Git & GitHub</span>
+                <span class="skill-percent">75%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" style="--progress: 75%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header">
+                <span>Python</span>
+                <span class="skill-percent">45%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" style="--progress: 45%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="skills-cards">
+            <h3 class="skills-group-title">Soft Skills & Outils</h3>
+            <div class="cards-grid">
+              <div class="skill-card">
+                <div class="skill-card-icon">💡</div>
+                <h4>Résolution de problèmes</h4>
+                <p>Approche analytique et créative face aux défis techniques.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-card-icon">🤝</div>
+                <h4>Travail d'équipe</h4>
+                <p>Collaboration efficace et communication claire.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-card-icon">📚</div>
+                <h4>Apprentissage continu</h4>
+                <p>Veille technologique et montée en compétences régulière.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-card-icon">🎨</div>
+                <h4>Sens du design</h4>
+                <p>Attention aux détails UI/UX et à l'esthétique.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Christopher Mavoungou. Tous droits réservés.</p>
+      <p class="footer-note">Portfolio réalisé en HTML5 & CSS3 purs — Projet d'intégration web</p>
+    </div>
+  </footer>
+
+</body>
+</html>
